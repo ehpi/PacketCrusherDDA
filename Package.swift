@@ -1,0 +1,37 @@
+// swift-tools-version: 6.2
+// The swift-tools-version declares the minimum version of Swift required to build this package.
+
+import PackageDescription
+
+let package = Package(
+    name: "PacketCrusherDDA",
+    platforms: [.macOS(.v15)],
+    products: [
+        // Products define the executables and libraries a package produces, making them visible to other packages.
+        .library(
+            name: "PacketCrusherDDA",
+            targets: ["PacketCrusherDDA"]
+        )
+    ],
+    dependencies: [
+        .package(url: "git@github.com:ehpi/ByteSized.git", from: "0.0.4"),
+        .package(path: "../PacketCrusher"),
+    ],
+    targets: [
+        // Targets are the basic building blocks of a package, defining a module or a test suite.
+        // Targets can depend on other targets in this package and products from dependencies.
+        .target(
+            name: "PacketCrusherDDA",
+            dependencies: [
+                .product(name: "ByteSized", package: "ByteSized"),
+                .product(name: "PacketCrusher", package: "PacketCrusher"),
+            ],
+        ),
+        .testTarget(
+            name: "PacketCrusherDestinyTests",
+            dependencies: ["PacketCrusherDDA"],
+            path: "Tests/PacketCrusherDDATests",
+            resources: [.copy("Resources")]
+        ),
+    ]
+)
